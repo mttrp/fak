@@ -13,7 +13,7 @@ Original purpose of this thing was to get rid of repetitive code I had to write 
 CMake options:
 - DEBUG(=OFF): Enables the FAK_DBG preprocessor definition which activates the dbg/ functions interfaces.
 - SANITIZE(=OFF): Enable the -fsanitize=address option
-- MINGW(=OFF): Build with MinGW gcc; outputs PE executable for Windows. Also makes SFML link statically
+- MINGW(=OFF): Not implemented yet... the unfinished version is commented out in CMakeLists
 - OPTIMIZE(=OFF): Enable the -O3 option
 
 ## DIRS

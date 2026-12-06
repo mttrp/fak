@@ -10,19 +10,18 @@ find_package(SFML 2.5 REQUIRED system window graphics audio)
 
 option(DEBUG "FAK_DBG define" OFF)
 option(SANITIZE "Compile with memory sanitizers" OFF)
-option(MINGW "Compile using MINGW gcc (AKA build Windows PE)" OFF)
+#option(MINGW "Compile using MINGW gcc (AKA build Windows PE)" OFF)
 option(OPTIMIZE "Apply maximum compile-time optimization" OFF)
 
 set(CMAKE_CXX_STANDARD 17)
 
 if(MINGW)
-    SET(CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
-    SET(CMAKE_FIND_LIBRARY_SUFFIXES ".dll")
-
-    include_directories(/usr/share/mingw-w64/include/)
-    include_directories(/home/ferdinand/mingw/include/)
-
-    add_compile_definitions(-DSFML_STATIC)
+#    SET(CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
+#    SET(CMAKE_FIND_LIBRARY_SUFFIXES ".dll")
+#
+#    include_directories(/usr/share/mingw-w64/include/)
+#
+#    add_compile_definitions(-DSFML_STATIC)
 endif()
 
 if(DEBUG)
@@ -85,30 +84,29 @@ add_executable(fak_app
 )
 
 if(MINGW)
-    set(SFML_BIN_PATH "/home/ferdinand/mingw/SFML/lib")
-    target_link_libraries(fak_app
-            "${SFML_BIN_PATH}/libsfml-system-d.a"
-            "${SFML_BIN_PATH}/libsfml-window-d.a"
-            "${SFML_BIN_PATH}/libsfml-graphics-d.a"
-            "${SFML_BIN_PATH}/libsfml-network-d.a"
-            "${SFML_BIN_PATH}/libsfml-audio-d.a"
-            "${SFML_BIN_PATH}/libopenal32.a"
-            "${SFML_BIN_PATH}/libogg.a"
-            "${SFML_BIN_PATH}/libfreetype.a"
-            "${SFML_BIN_PATH}/libopenal32.a"
-            "${SFML_BIN_PATH}/libFLAC.a"
-            "${SFML_BIN_PATH}/libvorbisenc.a"
-            "${SFML_BIN_PATH}/libvorbisfile.a"
-            "${SFML_BIN_PATH}/libvorbis.a"
-            opengl32
-            ws2_32
-            winmm
-            gdi32
-            user32
-            kernel32
-
-            jzon
-    )
+#    target_link_libraries(fak_app
+#            "${SFML_BIN_PATH}/libsfml-system-d.a"
+#            "${SFML_BIN_PATH}/libsfml-window-d.a"
+#            "${SFML_BIN_PATH}/libsfml-graphics-d.a"
+#            "${SFML_BIN_PATH}/libsfml-network-d.a"
+#            "${SFML_BIN_PATH}/libsfml-audio-d.a"
+#            "${SFML_BIN_PATH}/libopenal32.a"
+#            "${SFML_BIN_PATH}/libogg.a"
+#            "${SFML_BIN_PATH}/libfreetype.a"
+#            "${SFML_BIN_PATH}/libopenal32.a"
+#            "${SFML_BIN_PATH}/libFLAC.a"
+#            "${SFML_BIN_PATH}/libvorbisenc.a"
+#            "${SFML_BIN_PATH}/libvorbisfile.a"
+#            "${SFML_BIN_PATH}/libvorbis.a"
+#            opengl32
+#            ws2_32
+#            winmm
+#            gdi32
+#            user32
+#            kernel32
+#
+#            jzon
+#    )
 else()
     target_link_libraries(fak_app
             sfml-system sfml-window sfml-graphics sfml-audio

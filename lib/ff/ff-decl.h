@@ -1,7 +1,3 @@
-//
-// Created by ferdinand on 8/13/26.
-//
-
 #pragma once
 #include <string_view>
 
